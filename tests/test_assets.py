@@ -6,6 +6,7 @@ import plistlib
 import re
 import tomllib
 import unittest
+import xml.etree.ElementTree as ET
 
 from jsonschema import Draft202012Validator
 
@@ -68,6 +69,25 @@ class PaletteTests(unittest.TestCase):
         self.assertIn('foreground = ' + self.palette['foreground'], text)
         self.assertNotIn('macos-titlebar-style', text)
 
+    def test_konsole_and_kwi_palette(self):
+        path = ROOT / 'ports/konsole/Penamiller.colorscheme'
+        config = configparser.ConfigParser()
+        config.optionxform = str
+        config.read(path)
+
+        def rgb(hex_color):
+            return ','.join(str(int(hex_color[index:index + 2], 16))
+                            for index in (1, 3, 5))
+
+        ansi = [
+            config[f'Color{index % 8}{"Intense" if index >= 8 else ""}']['Color']
+            for index in range(16)
+        ]
+        self.assertEqual(ansi, [rgb(color) for color in self.palette['ansi']])
+        self.assertEqual(config['Background']['Color'], rgb(self.palette['background']))
+        self.assertEqual(config['Foreground']['Color'], rgb(self.palette['foreground']))
+        self.assertEqual(config['General']['Description'], self.palette['name'])
+
     def test_global_theme_has_no_personal_defaults(self):
         path = ROOT / 'ports/kde/plasma/look-and-feel/com.parraletz.penamiller/contents/defaults'
         config = configparser.ConfigParser()
@@ -78,6 +98,35 @@ class PaletteTests(unittest.TestCase):
         self.assertEqual(set(config['kdeglobals][General']), {'accentcolor', 'colorscheme'})
         self.assertEqual(set(config['kdeglobals][KDE']), {'widgetstyle'})
         self.assertEqual(set(config['plasmarc][Theme']), {'name'})
+
+    def test_plasma_panel_is_slightly_transparent(self):
+        theme_path = ROOT / 'ports/kde/plasma/desktoptheme/penamiller'
+        path = theme_path / 'widgets/panel-background.svg'
+        elements = {
+            element.get('id'): element
+            for element in ET.parse(path).getroot().iter()
+            if element.get('id')
+        }
+
+        for frame_id in (
+            'top', 'bottom', 'left', 'right', 'center',
+            'topleft', 'topright', 'bottomleft', 'bottomright',
+        ):
+            with self.subTest(frame=frame_id):
+                background = next(
+                    child
+                    for child in elements[frame_id]
+                    if child.get('class') == 'ColorScheme-Background'
+                )
+                self.assertIn('opacity:0.7;', background.get('style'))
+
+        self.assertIn('fill-opacity:0.7;', elements['thick-center'].get('style'))
+
+        config = configparser.ConfigParser()
+        config.read(theme_path / 'plasmarc')
+        self.assertEqual(config.getint('Panel', 'panelOpacity'), 70)
+        self.assertTrue(config.getboolean('AdaptiveTransparency', 'enabled'))
+        self.assertTrue(config.getboolean('BlurBehindEffect', 'enabled'))
 
     def test_btop_theme(self):
         text = (ROOT / 'ports/btop/penamiller.theme').read_text()

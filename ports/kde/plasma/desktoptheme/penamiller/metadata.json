@@ -12,7 +12,7 @@
     "Id": "penamiller",
     "License": "GPL-3.0-or-later",
     "Name": "Penamiller",
-    "Version": "1.0"
+    "Version": "1.2"
   },
   "X-Plasma-API": "6.0",
   "KPackageStructure": "Plasma/Theme"

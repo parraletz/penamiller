@@ -10,8 +10,10 @@ establece iconos, cursor, escritorios virtuales, efectos, botones de ventanas
 ni otros ajustes personales. Su apariencia dependerá de esos ajustes locales.
 
 El estilo Plasma usa Breeze como fallback y toma Soplos Classic Black como
-referencia. Se conservan las declaraciones `GPL-3.0-or-later` de los paquetes
-KDE; esta extracción no asigna una licencia nueva al resto de los archivos.
+referencia. Su fondo de panel se deriva del recurso LGPL de Breeze creado por
+KDE Visual Design Group, ajustado a 70 % de opacidad para Penamiller. Se
+conservan las declaraciones `GPL-3.0-or-later` de los paquetes KDE; esta
+extracción no asigna una licencia nueva al resto de los archivos.
 
 ## Native Neovim colorscheme
 

@@ -40,6 +40,7 @@ The paths below assume `~/.config`; adjust them if you use `XDG_CONFIG_HOME`.
 | Application | Resource | Installation / activation |
 | --- | --- | --- |
 | Ghostty | `ports/ghostty/Penamiller` | Copy to `~/.config/ghostty/themes/Penamiller`; add `theme = Penamiller` to your configuration. |
+| Kwi | `ports/konsole/Penamiller.colorscheme` | In Configure Kwi → Appearance, open the menu next to Terminal, choose Import, and select the file. If it is already installed for Konsole, Kwi discovers it automatically. |
 | WezTerm | `ports/wezterm/penamiller.lua` | Copy next to `wezterm.lua`; use `config.colors = require("penamiller")` instead of the previous color scheme. |
 | bat | `ports/bat/penamiller.tmTheme` | Copy to `$(bat --config-dir)/themes/`; run `bat cache --build` and select `--theme=penamiller`. |
 | btop | `ports/btop/penamiller.theme` | Copy to `~/.config/btop/themes/`; select `penamiller` in Options → Color theme, or set `color_theme = "penamiller"` in `btop.conf` while btop is closed. |
@@ -123,6 +124,8 @@ it. Your plugin configurations are not modified automatically.
 
 The Plasma style requires Breeze as a fallback. The GTK overrides were designed
 on top of Breeze and may not cover applications that enforce their own styling.
+The Plasma panel uses the Penamiller background at 70% opacity, with blur and
+adaptive transparency enabled to preserve readability.
 The `com.parraletz.penamiller` Global Theme only applies the color scheme,
 Plasma style, and Breeze widget style: it does not change your layout, icons,
 cursor, desktop count, or effects. The original preview also shows personal
@@ -139,8 +142,8 @@ python3 -m venv .venv
 ```
 
 The tests check the schema, invalid inputs, JSON/plist/TOML formats,
-Ghostty ANSI palette consistency, btop theme syntax and palette consistency,
-and the Global Theme's visual-only settings.
+Ghostty and Konsole/Kwi ANSI palette consistency, btop theme syntax and palette
+consistency, and the Global Theme's visual-only settings.
 Neovim tests also load the theme without user configuration or third-party
 plugins, check UI/syntax/diagnostic/integration groups and palette consistency,
 and exercise reloads and single-file installation. Runtime tests are skipped

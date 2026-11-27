@@ -15,7 +15,7 @@ enabled=true
 
 [Panel]
 floating=true
-panelOpacity=50
+panelOpacity=70
 floatingGap=10
 backgroundRadius=15
 shadowEnabled=true
